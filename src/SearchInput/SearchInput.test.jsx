@@ -49,8 +49,18 @@ describe('SearchInput Alt+/ shortcut', () => {
   it('ignores "/" pressed with Ctrl or Meta as well as Alt', () => {
     renderSearchInput();
 
-    fireEvent.keyDown(document.body, { key: '/', code: 'Slash', altKey: true, ctrlKey: true });
-    fireEvent.keyDown(document.body, { key: '/', code: 'Slash', altKey: true, metaKey: true });
+    fireEvent.keyDown(document.body, {
+      key: '/',
+      code: 'Slash',
+      altKey: true,
+      ctrlKey: true,
+    });
+    fireEvent.keyDown(document.body, {
+      key: '/',
+      code: 'Slash',
+      altKey: true,
+      metaKey: true,
+    });
 
     expect(screen.getByRole('searchbox', { name: 'Search courses' })).not.toHaveFocus();
   });

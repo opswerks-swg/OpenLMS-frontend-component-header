@@ -11,7 +11,7 @@ const DesktopHeaderMainOrSecondaryMenu = ({ menu }) => {
     return menu;
   }
 
-  return menu.map((menuItem, index) => {
+  return menu.map((menuItem) => {
     const {
       type,
       href,
@@ -28,7 +28,7 @@ const DesktopHeaderMainOrSecondaryMenu = ({ menu }) => {
       // Search has no href. An <a> around the input is invalid and drops focus.
       if (!href) {
         return (
-          <div key={`${type}-${index}`} className={itemClassName}>
+          <div key={`${type}-${className || 'no-href'}`} className={itemClassName}>
             {content}
           </div>
         );
@@ -51,7 +51,7 @@ const DesktopHeaderMainOrSecondaryMenu = ({ menu }) => {
       : { tag: 'button', type: 'button', className: 'bg-transparent border-0' };
 
     return (
-      <Menu key={`${type}-${href ?? index}`} tag="div" className={`nav-item${className ? ` ${className}` : ''}`}>
+      <Menu key={`${type}-${href ?? className ?? 'submenu'}`} tag="div" className={`nav-item${className ? ` ${className}` : ''}`}>
         <MenuTrigger
           onClick={onClick || null}
           {...triggerProps}
